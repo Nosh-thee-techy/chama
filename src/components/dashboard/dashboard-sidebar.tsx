@@ -8,6 +8,7 @@ import {
   HelpCircle,
   Home,
   LogOut,
+  MessageCircle,
   Settings,
   TrendingUp,
   UserCheck,
@@ -19,8 +20,8 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { UserAvatar } from "@/components/user-avatar";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { logout } from "@/lib/api/auth";
 import type { User } from "@/lib/types";
@@ -34,6 +35,7 @@ const navMain: NavItem[] = [
   { href: "/contributions", key: "contributions", icon: Wallet },
   { href: "/loans", key: "loans", icon: Banknote, badge: "loans" },
   { href: "/members", key: "members", icon: UserCheck },
+  { href: "/messages", key: "messages", icon: MessageCircle },
 ];
 
 const navInsights: NavItem[] = [
@@ -64,11 +66,12 @@ function NavLink({
   const inner = (
     <Link
       href={href}
+      prefetch
       className={cn(
         "group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200",
         active
-          ? "border-l-[3px] border-green-500 bg-green-500/15 font-medium text-green-400"
-          : "border-l-[3px] border-transparent text-[#a1a1aa] hover:bg-white/5 hover:text-white",
+          ? "border-l-[3px] border-green-500 bg-[var(--accent-green-soft)] font-medium text-green-600 dark:text-green-400"
+          : "border-l-[3px] border-transparent text-[var(--text-secondary)] hover:bg-[var(--nav-hover)] hover:text-[var(--foreground)]",
         collapsed && "justify-center px-2"
       )}
     >
@@ -113,12 +116,10 @@ export function DashboardSidebarContent({
   const pathname = usePathname();
   const router = useRouter();
 
-  const initials = `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase();
-
   const renderGroup = (title: string, items: NavItem[]) => (
     <div className="space-y-1">
       {!collapsed && (
-        <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#52525b]">
+        <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
           {title}
         </p>
       )}
@@ -141,18 +142,20 @@ export function DashboardSidebarContent({
   return (
     <aside
       className={cn(
-        "flex h-full flex-col border-r border-[#1a1a1a] bg-[#0d0d0d] transition-all duration-300",
+        "flex h-full flex-col border-r border-[var(--border-muted)] bg-[var(--sidebar-bg)] transition-all duration-300",
         collapsed ? "w-[72px]" : "w-[280px]"
       )}
     >
-      <div className="flex items-center gap-2 border-b border-[#1a1a1a] p-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-green-500/15 text-green-400">
+      <div className="flex items-center gap-2 border-b border-[var(--border-muted)] p-4">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-green-soft)] text-green-600 dark:text-green-400">
           <span className="text-lg font-black">C</span>
         </div>
         {!collapsed && (
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-white">ChamaConnect</p>
-            <p className="text-[10px] text-[#52525b]">Kenya</p>
+            <p className="truncate text-sm font-bold text-[var(--foreground)]">
+              ChamaConnect
+            </p>
+            <p className="text-[10px] text-[var(--text-muted)]">Kenya</p>
           </div>
         )}
         <Button
@@ -169,16 +172,11 @@ export function DashboardSidebarContent({
         </Button>
       </div>
 
-      <div className="flex items-center gap-3 border-b border-[#1a1a1a] p-4">
-        <Avatar className="h-10 w-10">
-          {user.avatarUrl ? (
-            <AvatarImage src={user.avatarUrl} alt="" />
-          ) : null}
-          <AvatarFallback>{initials}</AvatarFallback>
-        </Avatar>
+      <div className="flex items-center gap-3 border-b border-[var(--border-muted)] p-4">
+        <UserAvatar user={user} className="h-10 w-10" />
         {!collapsed && (
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-white">
+            <p className="truncate text-sm font-medium text-[var(--foreground)]">
               {user.firstName} {user.lastName}
             </p>
             <Badge variant="secondary" className="mt-1 capitalize">
@@ -194,7 +192,7 @@ export function DashboardSidebarContent({
         {renderGroup(t("account"), navAccount)}
       </nav>
 
-      <div className="space-y-3 border-t border-[#1a1a1a] p-3">
+      <div className="space-y-3 border-t border-[var(--border-muted)] p-3">
         <LanguageSwitcher collapsed={collapsed} />
         <Button
           variant="secondary"

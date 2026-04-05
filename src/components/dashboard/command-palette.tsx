@@ -43,6 +43,12 @@ export function CommandPalette({
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
+        <CommandGroup heading="Messages">
+          <CommandItem onSelect={() => router.push("/messages")}>
+            Open inbox
+          </CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
         <CommandGroup heading="Members">
           <CommandItem onSelect={() => router.push("/members")}>
             Amina Wanjiku

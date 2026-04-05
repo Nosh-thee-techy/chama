@@ -49,7 +49,9 @@ export default function ChamasPage() {
           <p className="text-[#a1a1aa]">{t("subtitle")}</p>
         </div>
         <Button asChild className="w-full md:w-auto">
-          <Link href="/chamas/create">{t("create")}</Link>
+          <Link href="/chamas/create" prefetch>
+            {t("create")}
+          </Link>
         </Button>
       </div>
 
@@ -127,7 +129,7 @@ export default function ChamasPage() {
             <p className="max-w-md text-sm text-[#a1a1aa]">{t("emptySub")}</p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button asChild>
-                <Link href="/chamas/create">{t("create")}</Link>
+                <Link href="/chamas/create" prefetch>{t("create")}</Link>
               </Button>
               <Button asChild variant="secondary">
                 <Link href="/chamas">{t("join")}</Link>

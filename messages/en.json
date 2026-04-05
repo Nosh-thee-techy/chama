@@ -2,6 +2,9 @@
   "nav": {
     "dashboard": "Dashboard",
     "chamas": "My Chamas",
+    "messages": "Messages",
+    "createChama": "Create Chama",
+    "chamaDetail": "Chama",
     "contributions": "Contributions",
     "loans": "Loans",
     "members": "Members",
@@ -29,7 +32,29 @@
     "viewAll": "View All",
     "language": "Language",
     "signIn": "Sign In",
-    "getStarted": "Get Started"
+    "getStarted": "Get Started",
+    "brand": "ChamaConnect"
+  },
+  "theme": {
+    "label": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "cream": "Cream",
+    "cycle": "Theme: {name}"
+  },
+  "messaging": {
+    "inboxTitle": "Conversations",
+    "inboxSub": "Groups and direct messages",
+    "badgeGroup": "Group chat",
+    "badgeDm": "Direct message",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "demoNote": "Demo data — messaging will connect to your chamas."
+  },
+  "tts": {
+    "readAloud": "Read aloud",
+    "listen": "Listen",
+    "stop": "Stop"
   },
   "dashboard": {
     "welcome": "Welcome back",

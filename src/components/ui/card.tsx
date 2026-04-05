@@ -1,19 +1,40 @@
 import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const Card = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "rounded-2xl border border-[#2a2a2a] bg-[#111111] p-6 text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-green-900/20",
-      className
-    )}
-    {...props}
-  />
-));
+const cardVariants = cva(
+  "rounded-2xl border p-6 text-[var(--foreground)] shadow-[var(--card-shadow)] transition-all duration-150",
+  {
+    variants: {
+      variant: {
+        default:
+          "border-[var(--border)] bg-[var(--surface)] hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[var(--accent-green-soft)]",
+        elevated:
+          "border-[var(--border)] bg-[var(--surface-elevated)] ring-1 ring-[var(--border-muted)]",
+        outline: "border-[var(--border)] bg-transparent backdrop-blur-sm",
+        accent:
+          "border-green-500/40 bg-[var(--surface)] bg-gradient-to-br from-green-500/[0.07] to-transparent",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+);
+
+export interface CardProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof cardVariants> {}
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, variant, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(cardVariants({ variant }), className)}
+      {...props}
+    />
+  )
+);
 Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<
@@ -46,7 +67,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-sm text-[#a1a1aa]", className)}
+    className={cn("text-sm text-[var(--text-secondary)]", className)}
     {...props}
   />
 ));
@@ -72,4 +93,12 @@ const CardFooter = React.forwardRef<
 ));
 CardFooter.displayName = "CardFooter";
 
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent };
+export {
+  Card,
+  CardHeader,
+  CardFooter,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  cardVariants,
+};

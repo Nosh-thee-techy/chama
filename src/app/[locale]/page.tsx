@@ -24,19 +24,19 @@ export default async function LandingPage({
   const t = await getTranslations("landing");
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <LandingNav />
 
-      <section className="relative overflow-hidden bg-[#0a0a0a] bg-[radial-gradient(ellipse_at_center,_rgba(34,197,94,0.08)_0%,_transparent_70%)] px-4 pb-24 pt-28 md:px-8">
+      <section className="relative overflow-hidden bg-background bg-[radial-gradient(ellipse_at_center,_rgba(34,197,94,0.08)_0%,_transparent_70%)] px-4 pb-24 pt-28 md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:items-center">
           <div className="flex-1 space-y-6">
             <span className="inline-flex rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-medium text-green-400">
               {t("eyebrow")}
             </span>
-            <h1 className="text-4xl font-black tracking-tighter text-white md:text-6xl lg:text-7xl">
+            <h1 className="text-4xl font-black tracking-tighter text-[var(--foreground)] md:text-6xl lg:text-7xl">
               {t("hero")}
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-[#a1a1aa]">
+            <p className="max-w-xl text-lg leading-relaxed text-[var(--text-secondary)]">
               {t("heroSub")}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
