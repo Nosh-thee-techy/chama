@@ -237,7 +237,7 @@ export function DashboardHome() {
             </div>
             <div className="flex items-center gap-2">
               <Button asChild>
-                <Link href="/chamas/create">{t("ctaButton")}</Link>
+                <Link href="/chamas/create" prefetch>{t("ctaButton")}</Link>
               </Button>
               <Button
                 type="button"
@@ -320,7 +320,7 @@ export function DashboardHome() {
                 </svg>
                 <p className="text-sm text-[#a1a1aa]">{t("chartEmpty")}</p>
                 <Button asChild variant="secondary">
-                  <Link href="/chamas/create">{t("addGroup")}</Link>
+                  <Link href="/chamas/create" prefetch>{t("addGroup")}</Link>
                 </Button>
               </div>
             ) : (

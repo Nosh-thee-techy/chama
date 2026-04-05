@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeft } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -57,7 +57,12 @@ const steps = [
 
 export default function CreateChamaPage() {
   const router = useRouter();
+  const [navPending, startNav] = useTransition();
   const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    router.prefetch("/chamas");
+  }, [router]);
   const {
     register,
     handleSubmit,
@@ -104,7 +109,9 @@ export default function CreateChamaPage() {
         type: data.type,
       });
       toast.success("Chama created");
-      router.replace("/chamas");
+      startNav(() => {
+        router.replace("/chamas");
+      });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Failed");
     }
@@ -352,8 +359,8 @@ export default function CreateChamaPage() {
                   Continue
                 </Button>
               ) : (
-                <Button type="submit" disabled={isSubmitting}>
-                  {isSubmitting ? "Creating..." : "Create Group"}
+                <Button type="submit" disabled={isSubmitting || navPending}>
+                  {isSubmitting || navPending ? "Creating..." : "Create Group"}
                 </Button>
               )}
             </div>

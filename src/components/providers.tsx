@@ -3,7 +3,7 @@
 import type { AbstractIntlMessages } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "sonner";
+import { ThemedToaster } from "@/components/themed-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 export function Providers({
@@ -20,16 +20,7 @@ export function Providers({
       <ThemeProvider>
         <TooltipProvider delayDuration={200}>
           {children}
-          <Toaster
-            position="top-right"
-            richColors
-            theme="dark"
-            toastOptions={{
-              classNames: {
-                toast: "border border-[#2a2a2a] bg-[#111] text-white",
-              },
-            }}
-          />
+          <ThemedToaster />
         </TooltipProvider>
       </ThemeProvider>
     </NextIntlClientProvider>

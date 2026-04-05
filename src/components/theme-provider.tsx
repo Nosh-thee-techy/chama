@@ -2,40 +2,47 @@
 
 import * as React from "react";
 
-type Theme = "dark" | "light";
+export type AppTheme = "dark" | "light" | "cream";
 
 const ThemeContext = React.createContext<{
-  theme: Theme;
-  setTheme: (t: Theme) => void;
-  toggle: () => void;
+  theme: AppTheme;
+  setTheme: (t: AppTheme) => void;
+  cycleTheme: () => void;
 } | null>(null);
 
+function applyThemeClass(t: AppTheme) {
+  const root = document.documentElement;
+  root.classList.remove("dark", "light", "cream");
+  root.classList.add(t);
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<Theme>("dark");
+  const [theme, setThemeState] = React.useState<AppTheme>("dark");
 
   React.useEffect(() => {
-    const stored = localStorage.getItem("chamaconnect-theme") as Theme | null;
-    if (stored === "light" || stored === "dark") setThemeState(stored);
+    const stored = localStorage.getItem("chamaconnect-theme") as AppTheme | null;
+    if (stored === "light" || stored === "cream" || stored === "dark") {
+      setThemeState(stored);
+      applyThemeClass(stored);
+    } else {
+      applyThemeClass("dark");
+    }
   }, []);
 
-  const setTheme = React.useCallback((t: Theme) => {
+  const setTheme = React.useCallback((t: AppTheme) => {
     setThemeState(t);
     localStorage.setItem("chamaconnect-theme", t);
-    document.documentElement.classList.toggle("light", t === "light");
-    document.documentElement.classList.toggle("dark", t === "dark");
+    applyThemeClass(t);
   }, []);
 
-  React.useEffect(() => {
-    document.documentElement.classList.toggle("light", theme === "light");
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
-
-  const toggle = React.useCallback(() => {
-    setTheme(theme === "dark" ? "light" : "dark");
+  const cycleTheme = React.useCallback(() => {
+    const order: AppTheme[] = ["dark", "light", "cream"];
+    const i = order.indexOf(theme);
+    setTheme(order[(i + 1) % order.length]!);
   }, [theme, setTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggle }}>
+    <ThemeContext.Provider value={{ theme, setTheme, cycleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

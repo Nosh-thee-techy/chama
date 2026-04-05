@@ -7,6 +7,7 @@ const mockUser = {
   lastName: "Wanjiku",
   phone: "+254712345678",
   role: "admin" as const,
+  /** UI generates DiceBear from id when unset; keep unset for demo variety */
   avatarUrl: undefined as string | undefined,
 };
 

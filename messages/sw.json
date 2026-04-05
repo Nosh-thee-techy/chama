@@ -2,6 +2,9 @@
   "nav": {
     "dashboard": "Dashibodi",
     "chamas": "Vikundi Vyangu",
+    "messages": "Ujumbe",
+    "createChama": "Unda Kikundi",
+    "chamaDetail": "Kikundi",
     "contributions": "Michango",
     "loans": "Mikopo",
     "members": "Wanachama",
@@ -29,7 +32,29 @@
     "viewAll": "Tazama Zote",
     "language": "Lugha",
     "signIn": "Ingia",
-    "getStarted": "Anza"
+    "getStarted": "Anza",
+    "brand": "ChamaConnect"
+  },
+  "theme": {
+    "label": "Mandhari",
+    "dark": "Giza",
+    "light": "Mwanga",
+    "cream": "Kahawa laini",
+    "cycle": "Mandhari: {name}"
+  },
+  "messaging": {
+    "inboxTitle": "Mazungumzo",
+    "inboxSub": "Vikundi na ujumbe wa moja kwa moja",
+    "badgeGroup": "Kikundi",
+    "badgeDm": "Ujumbe binafsi",
+    "placeholder": "Andika ujumbe…",
+    "send": "Tuma",
+    "demoNote": "Data ya mfano — ujumbe utaunganishwa na vikundi vyako."
+  },
+  "tts": {
+    "readAloud": "Soma kwa sauti",
+    "listen": "Sikiliza",
+    "stop": "Acha"
   },
   "dashboard": {
     "welcome": "Karibu tena",
