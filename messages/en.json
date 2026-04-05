@@ -1,0 +1,133 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "chamas": "My Chamas",
+    "contributions": "Contributions",
+    "loans": "Loans",
+    "members": "Members",
+    "reports": "Reports",
+    "analytics": "Analytics",
+    "settings": "Settings",
+    "help": "Help",
+    "logout": "Sign out",
+    "insights": "Insights",
+    "account": "Account",
+    "main": "Main"
+  },
+  "common": {
+    "searchPlaceholder": "Tafuta... / Search...",
+    "week": "Week",
+    "month": "Month",
+    "year": "Year",
+    "wiki": "Wiki",
+    "mwezi": "Mwezi",
+    "mwaka": "Mwaka",
+    "save": "Save",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "viewAll": "View All",
+    "language": "Language",
+    "signIn": "Sign In",
+    "getStarted": "Get Started"
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "subtitle": "Here's what's happening with your chama",
+    "ctaTitle": "Create Your First Chama",
+    "ctaSub": "Start tracking contributions, loans, and goals for your group.",
+    "ctaButton": "Create Now",
+    "totalContributions": "Total Contributions",
+    "incomeAnalysis": "Income Analysis",
+    "expenseAnalysis": "Expense Analysis",
+    "activeLoans": "Active Loans",
+    "chartTitle": "Group Comparison",
+    "goalsTitle": "My Goals",
+    "addGoal": "Add Goal",
+    "goalsEmpty": "Set your savings goals",
+    "activityTitle": "Recent Activity",
+    "chartEmpty": "No group data yet",
+    "addGroup": "Add a Group",
+    "quickCreate": "Create Group",
+    "quickContrib": "Log Contribution",
+    "quickLoan": "Apply for Loan",
+    "quickReport": "Generate Report",
+    "compared": "compared to last period",
+    "totalGroups": "Total Groups",
+    "noChamas": "No Chamas yet",
+    "createChama": "Create Chama",
+    "accountCreated": "Account created"
+  },
+  "chamas": {
+    "title": "My Chamas",
+    "subtitle": "Manage your savings groups",
+    "create": "Create Chama",
+    "search": "Search chamas...",
+    "emptyTitle": "You haven't joined a group yet",
+    "emptySub": "Create a new group or join an existing one",
+    "join": "Join a Group",
+    "view": "View",
+    "manage": "Manage",
+    "monthlyGoal": "Monthly Goal",
+    "status": "Status",
+    "sortBy": "Sort by",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "pending": "Pending",
+      "inactive": "Inactive"
+    }
+  },
+  "contributions": {
+    "title": "Contributions",
+    "subtitle": "Track every contribution across your groups",
+    "record": "Record Contribution",
+    "empty": "No contributions yet",
+    "exportCsv": "Export CSV"
+  },
+  "loans": {
+    "title": "Loans",
+    "apply": "Apply for Loan",
+    "repay": "Repay"
+  },
+  "reports": {
+    "title": "Reports",
+    "generate": "Generate Report",
+    "empty": "No reports generated yet"
+  },
+  "settings": {
+    "title": "Settings",
+    "personal": "Personal Information",
+    "security": "Security",
+    "notifications": "Notifications",
+    "billing": "Billing",
+    "delete": "Delete Account",
+    "saveChanges": "Save Changes"
+  },
+  "landing": {
+    "eyebrow": "Secure • Transparent • Automated",
+    "hero": "The Future of Chamas is Here",
+    "heroSub": "ChamaConnect helps Kenyan savings groups run transparent contributions, loans, and governance on a modern platform.",
+    "ctaPrimary": "Get Started",
+    "ctaDemo": "Product Demo",
+    "howTitle": "How It Works",
+    "pricingTitle": "Simple Pricing",
+    "newsletter": "Join Our Newsletter",
+    "subscribe": "Subscribe"
+  },
+  "auth": {
+    "login": "Sign in",
+    "register": "Sign up",
+    "forgot": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "google": "Sign in with Google"
+  },
+  "aria": {
+    "openMenu": "Open navigation menu",
+    "toggleSidebar": "Toggle sidebar",
+    "notifications": "Notifications",
+    "messages": "Messages",
+    "commandPalette": "Open command palette"
+  }
+}

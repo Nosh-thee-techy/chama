@@ -1,0 +1,14 @@
+const kes = new Intl.NumberFormat("en-KE", {
+  style: "currency",
+  currency: "KES",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+export function formatKES(amount: number): string {
+  return kes.format(amount).replace(/\bKES\b/g, "Ksh");
+}
+
+export function formatKESCompact(amount: number): string {
+  return kes.format(amount).replace("KES", "Ksh");
+}
